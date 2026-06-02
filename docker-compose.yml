@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  api:
+    container_name: mon-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    # Docker Compose va automatiquement lire le .env et l'injecter au démarrage
+    env_file:
+      - .env
+    restart: always

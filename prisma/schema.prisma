@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+  
+}
+
+datasource db {
+  provider = "postgresql"
+  //url      = env("DATABASE_URL")
+}
+model Enseignant {
+  id           Int      @id @default(autoincrement())
+  matricule    String   @db.VarChar(50) // Tu as mis 'text' mais VarChar fonctionne aussi
+  nom          String   @db.VarChar(100)
+  tauxHoraire  Float    @map("tauxHoraire")   // double precision -> Float
+  nombreHeure  Int      @map("nombreHeure")   // Pas de 's' sur ta capture
+  createdAt    DateTime @default(now()) 
+
+  @@map("Enseignant") // Aligné sur la majuscule de Supabase
+}
+
+model Login {
+  id       Int    @id @default(autoincrement())
+  username String
+  email    String
+  password String
+
+  @@map("Login") // Aligné sur ta deuxième capture
+}
