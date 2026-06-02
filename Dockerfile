@@ -5,7 +5,7 @@ WORKDIR /usr/src/app
 # On copie tout (y compris ton node_modules local qui fonctionne enfin)
 COPY . .
 
-COPY .env ./
+COPY .en[v] ./
 
 EXPOSE 5000
 
